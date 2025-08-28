@@ -113,9 +113,14 @@ pip install kokoro-onnx  # or follow Kokoro-specific installation
 
 ## 🎯 Quick Start
 
-### Basic Usage
+### Basic Voice Conversation
 ```bash
 python Voice_Conversation_Bot.py
+```
+
+### Simple Text-to-Speech (GUI)
+```bash
+python Simple_Kokoro_TTS.py
 ```
 
 ### Using Preset Profiles
@@ -176,12 +181,17 @@ The bot includes several preset configurations in `settings.json`:
 ```
 ai-voice-bot/Python_Scripts/
 ├── Voice_Conversation_Bot.py    # Main application
+├── Simple_Kokoro_TTS.py        # GUI tool for simple text-to-speech
 ├── settings.json                # Configuration profiles
+├── requirements.txt             # Python dependencies
+├── realtime_tts_chaining.py    # Real-time token-level TTS streaming
 ├── streaming_stt_llm.py        # Streaming speech processing
 ├── incremental_streaming_module.py  # Incremental processing
-├── semantic_cache.py           # Response caching
-├── model_warmer.py            # Model preloading
-├── tts_prewarmer.py           # TTS optimization
+├── semantic_cache.py           # Response caching for similar queries
+├── model_warmer.py            # Model preloading and warming
+├── tts_prewarmer.py           # TTS optimization and prewarming
+├── welcome_message.wav         # Welcome audio played at startup
+├── second.wav                  # Transition sound between user/AI
 ├── /bat/                      # Batch files for quick launching
 ├── /backups/                  # Backup versions
 ├── /docs/                     # Documentation files
@@ -189,13 +199,34 @@ ai-voice-bot/Python_Scripts/
 ├── /simple_tools/             # Standalone tools
 ├── /utilities/                # Utility scripts
 ├── /warmup_cache/             # Model cache files
-├── core/                      # Core orchestration modules
-├── agents/                    # Multi-agent system
-├── memory/                    # Semantic memory & RAG
-├── config/                    # Configuration management
-├── ux/                        # User experience enhancements
+├── core/                      # Core orchestration modules (new architecture)
+├── agents/                    # Multi-agent system (new architecture)
+├── memory/                    # Semantic memory & RAG (new architecture)
+├── config/                    # Configuration management (new architecture)
+├── ux/                        # User experience enhancements (new architecture)
 └── kokoro-env/               # Python virtual environment
 ```
+
+## 🛠️ Key Components
+
+### Core Files
+- **`Voice_Conversation_Bot.py`** - The main voice assistant application with full conversation capabilities
+- **`Simple_Kokoro_TTS.py`** - Standalone GUI tool for simple text-to-speech conversion
+- **`settings.json`** - Pre-configured profiles for different use cases
+
+### Real-Time Processing
+- **`realtime_tts_chaining.py`** - Enables real-time token-level TTS streaming for natural conversation flow
+- **`streaming_stt_llm.py`** - Streaming speech-to-text with parallel LLM processing
+- **`incremental_streaming_module.py`** - Processes speech incrementally while user is still speaking
+
+### Performance Optimization
+- **`semantic_cache.py`** - Caches responses for similar queries to reduce latency
+- **`model_warmer.py`** - Keeps models warm and ready for instant responses
+- **`tts_prewarmer.py`** - Pre-warms TTS pipeline for immediate speech synthesis
+
+### Audio Assets
+- **`welcome_message.wav`** - Friendly welcome message played at startup
+- **`second.wav`** - Subtle transition sound played between user input and AI response
 
 ## 🔧 Troubleshooting
 
